@@ -263,22 +263,22 @@
               </select>
               <input
                 type="text"
-                min="1"
-                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
                 class="calc-item calc-square"
                 placeholder="Общая площадь*"
               />
               <input
                 type="text"
-                min="1"
-                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
                 class="calc-item calc-count"
                 placeholder="Количество помещений"
               />
               <input
                 type="text"
-                min="1"
-                step="1"
+                inputmode="numeric"
+                pattern="[0-9]*"
                 class="calc-item calc-day"
                 placeholder="Срок исполнения (в днях)"
               />
@@ -456,6 +456,7 @@
                   </div>
                   <div class="col-md-12 col-sm-12 col-12">
                     <input
+                      type="text"
                       class="mess"
                       id="form2-message"
                       name="user_message"
