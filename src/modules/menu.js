@@ -1,7 +1,7 @@
 const menu = () => {
   const menuElement = document.querySelector("menu");
 
-  document.addEventListener("click", (event) => {
+  const toggleMenu = (event) => {
     const target = event.target;
 
     if (!(target instanceof Element)) {
@@ -21,8 +21,15 @@ const menu = () => {
 
     if (target.closest("menu ul > li > a")) {
       menuElement.classList.remove("active-menu");
+      return;
     }
-  });
+
+    if (!menuElement.contains(target)) {
+      menuElement.classList.remove("active-menu");
+    }
+  };
+
+  document.addEventListener("click", toggleMenu);
 };
 
 export default menu;
