@@ -1,3 +1,6 @@
+const slideInterval = 2000;
+const initialSlideDelay = 1500;
+
 const slider = () => {
   const sliderBlock = document.querySelector(".portfolio-content");
   const slides = document.querySelectorAll(".portfolio-item");
@@ -14,8 +17,6 @@ const slider = () => {
   });
 
   const dots = dotsBlock.querySelectorAll(".dot");
-
-  const timerInterval = 2000;
 
   let currentSlide = 0;
   let interval;
@@ -37,8 +38,8 @@ const slider = () => {
     nextSlide(slides, currentSlide, "portfolio-item-active");
     nextSlide(dots, currentSlide, "dot-active");
   };
-  const startSlide = (timer = 1500) => {
-    interval = setInterval(autoSlide, timer);
+  const startSlide = (delay = initialSlideDelay) => {
+    interval = setInterval(autoSlide, delay);
   };
   const stopSlide = () => {
     clearInterval(interval);
@@ -87,12 +88,12 @@ const slider = () => {
     "mouseleave",
     (e) => {
       if (e.target.matches(".portfolio-btn, .dot")) {
-        startSlide(timerInterval);
+        startSlide(slideInterval);
       }
     },
     true,
   );
 
-  startSlide(timerInterval);
+  startSlide(slideInterval);
 };
 export default slider;
