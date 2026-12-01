@@ -1,18 +1,28 @@
 const menu = () => {
-  const menuBtn = document.querySelector(".menu");
-  const menu = document.querySelector("menu");
-  const closeBtn = menu.querySelector(".close-btn");
-  const menuItems = menu.querySelectorAll("ul>li>a");
+  const menuElement = document.querySelector("menu");
 
-  const handleMenu = () => {
-    menu.classList.toggle("active-menu");
-  };
+  document.addEventListener("click", (event) => {
+    const target = event.target;
 
-  menuBtn.addEventListener("click", handleMenu);
+    if (!(target instanceof Element)) {
+      return;
+    }
 
-  closeBtn.addEventListener("click", handleMenu);
+    if (target.closest(".menu")) {
+      menuElement.classList.toggle("active-menu");
+      return;
+    }
 
-  menuItems.forEach((item) => item.addEventListener("click", handleMenu));
+    if (target.closest(".close-btn")) {
+      event.preventDefault();
+      menuElement.classList.remove("active-menu");
+      return;
+    }
+
+    if (target.closest("menu ul > li > a")) {
+      menuElement.classList.remove("active-menu");
+    }
+  });
 };
 
 export default menu;

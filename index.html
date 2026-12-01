@@ -173,7 +173,7 @@
           </div>
         </div>
 
-        <div class="service-tab row">
+        <div class="service-tab row d-none">
           <div class="col-md-6 col-sm-6">
             <img src="images/service/service-2.png" alt="" />
           </div>
@@ -189,7 +189,7 @@
           </div>
         </div>
 
-        <div class="service-tab row">
+        <div class="service-tab row d-none">
           <div class="service-outer col-md-6 col-sm-6 col-12">
             <div class="service-inner">
               <p>
@@ -263,6 +263,8 @@
               </select>
               <input
                 type="text"
+                min="1"
+                step="1"
                 inputmode="numeric"
                 pattern="[0-9]*"
                 class="calc-item calc-square"
@@ -270,6 +272,8 @@
               />
               <input
                 type="text"
+                min="1"
+                step="1"
                 inputmode="numeric"
                 pattern="[0-9]*"
                 class="calc-item calc-count"
@@ -277,6 +281,8 @@
               />
               <input
                 type="text"
+                min="1"
+                step="1"
                 inputmode="numeric"
                 pattern="[0-9]*"
                 class="calc-item calc-day"
@@ -456,7 +462,6 @@
                   </div>
                   <div class="col-md-12 col-sm-12 col-12">
                     <input
-                      type="text"
                       class="mess"
                       id="form2-message"
                       name="user_message"
