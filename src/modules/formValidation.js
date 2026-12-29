@@ -1,42 +1,41 @@
-const bindCharacterFilter = (input, invalidCharacters) => {
-  input.addEventListener("input", () => {
-    const value = input.value;
-    const cursorPosition = input.matches('input[type="email"]')
-      ? null
-      : input.selectionStart;
-    const sanitizedValue = value.replace(invalidCharacters, "");
+const sanitizeValue = (value, invalidCharacters, capitalizeWords = false) => {
+  let sanitizedValue = value
+    .replace(invalidCharacters, "")
+    .replace(/ {2,}/g, " ")
+    .replace(/-{2,}/g, "-")
+    .replace(/^[ -]+|[ -]+$/g, "");
 
-    if (value === sanitizedValue) {
-      return;
-    }
+  if (capitalizeWords) {
+    sanitizedValue = sanitizedValue
+      .toLowerCase()
+      .replace(/(^|[ -])([а-яё])/g, (_, separator, letter) => {
+        return `${separator}${letter.toUpperCase()}`;
+      });
+  }
 
-    const sanitizedPosition =
-      cursorPosition === null
-        ? null
-        : value.slice(0, cursorPosition).replace(invalidCharacters, "").length;
+  return sanitizedValue;
+};
 
-    input.value = sanitizedValue;
-
-    if (sanitizedPosition !== null) {
-      input.setSelectionRange(sanitizedPosition, sanitizedPosition);
-    }
+const bindSanitizer = (input, invalidCharacters, capitalizeWords = false) => {
+  input.addEventListener("blur", () => {
+    input.value = sanitizeValue(input.value, invalidCharacters, capitalizeWords);
   });
 };
 
 const formValidation = () => {
   document
-    .querySelectorAll(
-      'form input[type="text"], form [placeholder="Ваше сообщение"]',
-    )
-    .forEach((input) => bindCharacterFilter(input, /[^А-Яа-яЁё -]/g));
+    .querySelectorAll('form input[type="text"]')
+    .forEach((input) =>
+      bindSanitizer(input, /[^А-Яа-яЁё -]/g, true),
+    );
 
   document
     .querySelectorAll('form input[type="email"]')
-    .forEach((input) => bindCharacterFilter(input, /[^A-Za-z0-9@._!~*'-]/g));
+    .forEach((input) => bindSanitizer(input, /[^A-Za-z0-9@._!~*'-]/g));
 
   document
     .querySelectorAll('form input[type="tel"]')
-    .forEach((input) => bindCharacterFilter(input, /[^0-9()-]/g));
+    .forEach((input) => bindSanitizer(input, /[^0-9()-]/g));
 };
 
 export default formValidation;
