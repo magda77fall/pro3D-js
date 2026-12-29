@@ -1,19 +1,38 @@
-const slider = () => {
-  const sliderBlock = document.querySelector(".portfolio-content");
-  const slides = document.querySelectorAll(".portfolio-item");
-  const dotsBlock = document.querySelector(".portfolio-dots");
+const slider = ({
+  sliderSelector = ".portfolio-content",
+  slideSelector = ".portfolio-item",
+  activeSlideClass = "slide-active",
+  dotsSelector = ".portfolio-dots",
+  dotClass = "dot",
+  activeDotClass = "dot-active",
+  buttonSelector = ".portfolio-btn",
+} = {}) => {
+  const sliderBlock = document.querySelector(sliderSelector);
+  if (!sliderBlock) {
+    return;
+  }
+
+  const slides = sliderBlock.querySelectorAll(slideSelector);
+  if (!slides.length) {
+    return;
+  }
+
+  const dotsBlock = sliderBlock.querySelector(dotsSelector);
+  if (!dotsBlock) {
+    return;
+  }
 
   dotsBlock.innerHTML = "";
   slides.forEach((slide, index) => {
     const dot = document.createElement("li");
-    dot.classList.add("dot");
+    dot.classList.add(dotClass);
     if (index === 0) {
-      dot.classList.add("dot-active");
+      dot.classList.add(activeDotClass);
     }
     dotsBlock.append(dot);
   });
 
-  const dots = dotsBlock.querySelectorAll(".dot");
+  const dots = dotsBlock.querySelectorAll(`.${dotClass}`);
 
   const timerInterval = 2000;
 
@@ -28,14 +47,14 @@ const slider = () => {
   };
 
   const autoSlide = () => {
-    prevSlide(slides, currentSlide, "portfolio-item-active");
-    prevSlide(dots, currentSlide, "dot-active");
+    prevSlide(slides, currentSlide, activeSlideClass);
+    prevSlide(dots, currentSlide, activeDotClass);
     currentSlide++;
     if (currentSlide >= slides.length) {
       currentSlide = 0;
     }
-    nextSlide(slides, currentSlide, "portfolio-item-active");
-    nextSlide(dots, currentSlide, "dot-active");
+    nextSlide(slides, currentSlide, activeSlideClass);
+    nextSlide(dots, currentSlide, activeDotClass);
   };
   const startSlide = (timer = 1500) => {
     interval = setInterval(autoSlide, timer);
@@ -46,20 +65,20 @@ const slider = () => {
 
   sliderBlock.addEventListener("click", (e) => {
     e.preventDefault();
-    if (!e.target.matches(".portfolio-btn, .dot")) {
+    const target = e.target.closest(`${buttonSelector}, .${dotClass}`);
+    if (!target || !sliderBlock.contains(target)) {
       return;
     }
 
-    prevSlide(slides, currentSlide, "portfolio-item-active");
-    prevSlide(dots, currentSlide, "dot-active");
-    if (e.target.matches("#arrow-right")) {
+    prevSlide(slides, currentSlide, activeSlideClass);
+    prevSlide(dots, currentSlide, activeDotClass);
+    if (target.matches("#arrow-right")) {
       currentSlide++;
-    } else if (e.target.matches("#arrow-left")) {
+    } else if (target.matches("#arrow-left")) {
       currentSlide--;
-    } else if (e.target.classList.contains("dot")) {
-      //   currentSlide = Array.from(dots).indexOf(e.target);
+    } else if (target.classList.contains(dotClass)) {
       dots.forEach((dot, index) => {
-        if (e.target === dot) {
+        if (target === dot) {
           currentSlide = index;
         }
       });
@@ -70,14 +89,14 @@ const slider = () => {
     if (currentSlide < 0) {
       currentSlide = slides.length - 1;
     }
-    nextSlide(slides, currentSlide, "portfolio-item-active");
-    nextSlide(dots, currentSlide, "dot-active");
+    nextSlide(slides, currentSlide, activeSlideClass);
+    nextSlide(dots, currentSlide, activeDotClass);
   });
 
   sliderBlock.addEventListener(
     "mouseenter",
     (e) => {
-      if (e.target.matches(".portfolio-btn, .dot")) {
+      if (e.target.matches(`${buttonSelector}, .${dotClass}`)) {
         stopSlide();
       }
     },
@@ -86,7 +105,7 @@ const slider = () => {
   sliderBlock.addEventListener(
     "mouseleave",
     (e) => {
-      if (e.target.matches(".portfolio-btn, .dot")) {
+      if (e.target.matches(`${buttonSelector}, .${dotClass}`)) {
         startSlide(timerInterval);
       }
     },

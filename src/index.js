@@ -12,4 +12,12 @@ modal();
 calculator();
 formValidation();
 tabs();
-slider();
+slider({
+  sliderSelector: ".portfolio-content",
+  slideSelector: ".portfolio-item",
+  activeSlideClass: "portfolio-item-active",
+  dotsSelector: ".portfolio-dots",
+  dotClass: "dot",
+  activeDotClass: "dot-active",
+  buttonSelector: ".portfolio-btn",
+});
