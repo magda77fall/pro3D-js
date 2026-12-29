@@ -33,8 +33,8 @@ const timer = (deadline) => {
     timeSeconds.textContent = String(seconds).padStart(2, "0");
   };
 
-  updateClock();
   const timerId = setInterval(updateClock, 1000);
+  updateClock();
 };
 
 export default timer;
